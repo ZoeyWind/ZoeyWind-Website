@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoey Wind · Tending the human flame in a dawning age</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#202020;--plum:#202020;--plum2:#3a3a3a;--paper:#f1eee9;--greige:#ffffff;--stone:#b4a794;--body:#4a4744;--gold:#9c8d76;--light:#f1eee9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.cap{font-family:'Montserrat',system-ui,sans-serif;font-weight:400;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;background:var(--ink);color:var(--light);text-decoration:none;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;transition:background .3s}
+.btn:hover{background:var(--plum2)}
+.btn.light{background:var(--light);color:var(--ink)}.btn.light:hover{background:#fff}
+.btn.line{background:transparent;border:1px solid currentColor}
+.tl{text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 4%;color:var(--light);transition:background .4s,color .4s,padding .4s}
+header.solid{background:rgba(244,240,234,.96);color:var(--ink);padding:14px 4%;box-shadow:0 1px 0 rgba(27,23,25,.08)}
+.mark{font-family:'Instrument Serif',Georgia,serif;font-size:28px;letter-spacing:.12em;text-decoration:none}
+nav{display:flex;align-items:center;gap:34px}
+nav a{text-decoration:none;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase}
+nav .btn{padding:12px 20px;font-size:11px}
+header:not(.solid) nav .btn{background:transparent;border:1px solid var(--light);color:var(--light)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:var(--light);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.04);animation:drift 22s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,18,.72) 0%,rgba(20,16,18,.35) 45%,rgba(20,16,18,0) 70%),linear-gradient(180deg,rgba(20,16,18,.3) 0%,rgba(20,16,18,0) 30%,rgba(20,16,18,.45) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 5% 9vh;text-align:left}
+.hero h1{margin:18px 0 0;max-width:640px;font-size:clamp(40px,4.4vw,66px);line-height:1.04;font-weight:400}
+.hero h1 em{font-style:italic}
+.hero .roles{margin:28px 0 0;opacity:.85}
+.hero .acts{margin-top:38px;display:flex;gap:28px;justify-content:flex-start;align-items:center;flex-wrap:wrap}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:92vh}
+.split .ph{position:relative;min-height:560px}
+.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .meetph{background:var(--greige);min-height:0}
+.split .meetph img{position:sticky;top:0;height:auto;max-height:100vh;object-fit:contain}
+.split .tx{display:flex;flex-direction:column;justify-content:center;padding:110px 9%}
+.dark{background:var(--plum);color:var(--light)}
+.dark .body{color:#d8cfc4}
+.body{font-size:15.5px;line-height:1.9;color:var(--body);margin:0}
+h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(42px,4.4vw,68px);line-height:1.02}
+h2 em{font-style:italic}
+.lab{margin:0 0 24px;color:var(--gold)}
+.dark .lab{color:#b4a794}
+
+/* list */
+.wrap{max-width:1180px;margin:0 auto;padding:150px 6%}
+.two{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.list{margin:0;padding:0;list-style:none;border-top:1px solid rgba(27,23,25,.18)}
+.list li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid rgba(27,23,25,.18);align-items:baseline}
+.list .n{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:26px;color:var(--gold)}
+.list .t{font-family:'Instrument Serif',Georgia,serif;font-size:24px;line-height:1.4}
+.after{margin:40px 0 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;line-height:1.5;color:var(--body)}
+
+/* full panel quote */
+.panel{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:var(--light);overflow:hidden}
+.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,20,.12) 0%,rgba(22,18,20,.2) 40%,rgba(22,18,20,.82) 100%)}
+.panel .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:46vh 6% 80px;text-align:center}
+.panel blockquote{margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(26px,2.8vw,40px);line-height:1.42}
+.panel figcaption{margin-top:32px}
+
+/* thresholds rows */
+.rows{border-top:1px solid rgba(27,23,25,.18);margin-top:70px}
+.row{display:grid;grid-template-columns:90px 1fr 1.25fr;gap:40px;padding:44px 0;border-bottom:1px solid rgba(27,23,25,.18);align-items:baseline}
+.row .n{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:30px;color:var(--gold)}
+.row h3{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15}
+
+/* work */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:80px;border-top:1px solid rgba(244,239,231,.2)}
+.cols3>div{padding:44px 40px 0 0}
+.cols3>div+div{padding-left:40px;border-left:1px solid rgba(244,239,231,.2)}
+.cols3 h3{margin:14px 0 18px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:40px}
+
+/* other side words */
+.words{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(44px,6vw,92px);line-height:1.02}
+.words span{display:block}.words span:nth-child(even){font-style:italic;padding-left:12%}
+
+/* lineage */
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:44px;margin-top:70px}
+.cols4 .cap{color:var(--gold);margin:0 0 18px;display:block}
+.cols4 p{margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.6}
+
+/* offers */
+.offers{background:var(--greige)}
+.note{display:flex;align-items:center;gap:22px;margin:46px 0 60px}
+.note:before,.note:after{content:"";flex:1;height:1px;background:rgba(27,23,25,.25)}
+.note p{margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;color:var(--body)}
+.offer{background:var(--paper);margin-bottom:34px}
+.offer .bar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 34px;border-bottom:1px solid rgba(27,23,25,.12)}
+.offer .bar h3{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px}
+.offer .bar h3 em{font-style:italic}
+.price{font-family:'Instrument Serif',Georgia,serif;font-size:26px;white-space:nowrap}
+.price s{color:var(--stone);font-size:20px;margin-right:12px}
+.offer .bd{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;align-items:center}
+.offer .bd .ph{position:relative;aspect-ratio:3/4}
+.offer .bd .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offer .bd .tx{padding:46px 48px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.offer .meta{color:var(--gold)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 6px;padding:22px 0;border-top:1px solid rgba(27,23,25,.12);border-bottom:1px solid rgba(27,23,25,.12)}
+.phases h4{margin:6px 0 8px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:22px}
+.phases p{margin:0;font-size:14.5px;line-height:1.7;color:var(--body)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.grid2 .offer{margin:0;display:flex;flex-direction:column}
+.grid2 .offer .ph{position:relative;aspect-ratio:4/5}
+.grid2 .offer .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid2 .offer .tx{padding:34px 34px 38px;display:flex;flex-direction:column;gap:16px;flex:1}
+.grid2 .offer .tx .btn{align-self:flex-start;margin-top:auto}
+.grid2 .bar h3{font-size:26px}
+
+/* testimonials */
+.tst{position:relative;min-height:92vh;display:grid;grid-template-columns:1.1fr .9fr;color:var(--light);background:var(--ink)}
+.tst .ph{position:relative;min-height:560px}.tst .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+.tst .in{display:flex;flex-direction:column;justify-content:center;padding:110px 9% 110px 10%}
+.slides{display:grid;overflow:hidden;max-width:760px;margin-top:30px}
+.sl{grid-area:1/1;opacity:0;transform:translateX(-60px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.sl.on{opacity:1;transform:none;pointer-events:auto}.sl.out{opacity:0;transform:translateX(60px)}
+.sl blockquote{margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,34px);line-height:1.45}
+.sl figcaption{margin-top:28px}
+.ctl{margin-top:44px;display:flex;gap:16px;align-items:center}
+.ctl button{all:unset;cursor:pointer;width:46px;height:46px;border:1px solid rgba(244,239,231,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ctl button:hover{background:rgba(244,239,231,.12)}
+.ctl .count{margin-left:10px;opacity:.8}
+
+/* faq */
+details{border-bottom:1px solid rgba(27,23,25,.18);padding:26px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:'Instrument Serif',Georgia,serif;font-size:24px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:'Montserrat',sans-serif;font-weight:300;color:var(--gold)}
+details[open] summary:after{content:"–"}
+details p{margin:16px 0 0;max-width:720px}
+
+/* closing */
+.close{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;color:var(--light);text-align:center;overflow:hidden}
+.close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.close:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,20,.15) 0%,rgba(22,18,20,.3) 40%,rgba(22,18,20,.85) 100%)}
+.close .in{position:relative;z-index:2;max-width:880px;padding:40vh 6% 90px}
+footer{background:var(--ink);color:#bdb3a8;padding:34px 4%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+
+/* vip */
+.topbar{display:block;text-align:center;background:var(--stone);color:var(--ink);padding:10px 4%;text-decoration:none;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.topbar b{font-weight:500}
+.vip .tx{padding:100px 8%}
+.vip h2 .sub{display:block;font-size:.5em;font-style:italic;margin-top:14px;color:#d8cfc4}
+.vip .tiers{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:34px 0 34px;border-top:1px solid rgba(241,238,233,.2);border-bottom:1px solid rgba(241,238,233,.2)}
+.vip .tiers>div{padding:26px 26px 26px 0}
+.vip .tiers>div+div{padding-left:26px;border-left:1px solid rgba(241,238,233,.2)}
+.vip .amt{font-family:'Instrument Serif',Georgia,serif;font-size:40px;line-height:1;margin:10px 0 6px}
+.vip .after{font-size:13px;color:#b4a794;margin:0 0 12px}
+.vip ul{margin:18px 0 0;padding:0;list-style:none}
+.vip li{padding:10px 0;border-top:1px solid rgba(241,238,233,.12);font-size:15px;line-height:1.7;color:#d8cfc4}
+.vip li b{font-weight:400;color:var(--light);letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;margin-right:10px}
+@media (max-width:900px){.vip .tiers{grid-template-columns:1fr}.vip .tiers>div+div{padding-left:0;border-left:0;border-top:1px solid rgba(241,238,233,.2)}}
+@media (max-width:900px){
+ nav a:not(.btn){display:none}
+ .tst{grid-template-columns:1fr}
+ .split,.two,.row,.offer .bd,.grid2{grid-template-columns:1fr}
+ .split .ph{min-height:70vh}
+ .cols3,.cols4,.phases{grid-template-columns:1fr}
+ .cols3>div+div{padding-left:0;border-left:0}
+ .row{gap:10px}
+ .wrap{padding:100px 6%}
+}
+</style>
+</head>
+<body>
+
+<header id="hd" style="flex-wrap:wrap;padding-top:0">
+  <a class="topbar" href="#vip" style="flex:0 0 108%;margin:0 -4% 18px">Now open · <b>VIP 2027</b> · The Visionary Oracle Series <span aria-hidden="true">→</span></a>
+  <a class="mark" href="#top">ZOEY WIND</a>
+  <nav>
+    <a href="#vip">VIP 2027</a>
+    <a href="#work">Ways to Work with Me</a>
+    <a href="#about">About</a>
+    <a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3" target="_blank" rel="noopener">Work with me</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img src="img/hero3.jpg" alt="Zoey Wind in a white hat, looking back over her shoulder" style="object-position:62% 26%">
+  <div class="in">
+    <p class="cap">The grounded mystic</p>
+    <h1 class="serif">The Great Turning is here. The future belongs to those who tend their human flame. <em>And build their life around it.</em></h1>
+    <p class="cap roles">Master Astrologer · Visionary Oracle · Quantum Healer · Intuitive Mentor</p>
+    <div class="acts">
+      <a class="btn light" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/58399575/calendar/8177801" target="_blank" rel="noopener">Book a Threshold Call <span aria-hidden="true">→</span></a>
+      <a class="tl" href="#vip">Explore VIP 2027</a>
+    </div>
+  </div>
+</section>
+
+<section class="split vip dark" id="vip">
+  <div class="ph"><img src="img/rite2.jpg" alt="Zoey Wind in a black hat, hand at her chin" style="object-position:50% 40%"></div>
+  <div class="tx rv">
+    <p class="cap lab">Now open · Six places</p>
+    <h2>VIP 2027<span class="sub">The Visionary Oracle Series</span></h2>
+    <p class="body" style="margin-top:26px;font-family:'Instrument Serif',Georgia,serif;font-size:24px;line-height:1.45;color:var(--light)">Align your life with your natural timing for 2027.</p>
+    <p class="body" style="margin-top:18px">One 90-minute and two 60-minute private sessions over 4–6 weeks for visionaries and leaders entering 2027. Includes recordings, key dates, next-step notes &amp; timing support.</p>
+    <ul><li><b>Your Evolutionary Leadership Reading</b>When to build, when to launch, who your ideal clients are, how money flows through your unique blueprint, what you are known for.</li><li><b>Map 2027 · 90 min</b>Get a detailed timing map of 2027.</li><li><b>Quantum Jumping Session</b>Guided hypnoactivation, clear limiting programs holding you back, activate who you came here to be, receive messages from your higher self and guides.</li></ul>
+    <div class="tiers">
+      <div><p class="cap" style="color:#b4a794">VIP 2027</p><p class="amt">$1,111</p><p class="after">until December 31 · $1,250 after</p><a class="btn light" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/100779550/calendar/8177801" target="_blank" rel="noopener">Book VIP 2027 <span aria-hidden="true">→</span></a></div>
+      <div><p class="cap" style="color:#b4a794">Zoey on retainer</p><p class="amt">$2,222</p><p class="after">with special perks</p><p class="body" style="font-size:14.5px;margin:0 0 16px">Have Zoey on call to review important dates and decisions via voice note, including launches, hires and rest time. Plus 3 quarterly live sessions: spring equinox, summer solstice and fall equinox.</p><a class="tl" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/58399575/calendar/8177801" target="_blank" rel="noopener">Learn more on a Discovery Call</a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="split">
+  <div class="tx dark rv">
+    <p class="cap lab">The grounded mystic</p>
+    <h2>All of the mystical knowledge and teachings mean nothing <em>until you learn to embody them.</em></h2>
+    <p class="body" style="margin-top:34px">I'm Zoey Wind. For nearly twenty years I've helped people name what they couldn't name on their own: the patterns beneath the surface, the timing written in their chart, and their true brilliance beneath the role they've been playing. Then we make it real.</p>
+  </div>
+  <div class="ph"><img src="img/bend.jpg" alt="Zoey Wind bending to set a stone upright on a red rock trail" style="object-position:42% 55%"></div>
+</section>
+
+<section class="wrap rv">
+  <div class="two">
+    <div>
+      <p class="cap lab">The threshold</p>
+      <h2>You might be standing <em>at a threshold if</em></h2>
+    </div>
+    <div>
+      <ul class="list">
+        <li><span class="n">i</span><span class="t">You're successful by every measure that used to matter, and it no longer feels like yours.</span></li>
+        <li><span class="n">ii</span><span class="t">You can feel a bigger life just out of reach, and you can't see what's in the way.</span></li>
+        <li><span class="n">iii</span><span class="t">You've been the strong one for so long that no one really knows you, maybe not even you.</span></li>
+        <li><span class="n">iv</span><span class="t">Your body knows before your mind does, and you can no longer ignore it.</span></li>
+        <li><span class="n">v</span><span class="t">You're surrounded by people, and rarely feel truly met.</span></li>
+      </ul>
+      <p class="after">You can feel the life that's calling you. I help you see what's in the way, and build it into form.</p>
+      <div style="margin-top:34px"><a class="btn" href="#vip">Explore VIP 2027 <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <img src="img/sun.jpg" alt="Zoey Wind at sunset, arm raised to the red cliffs" style="object-position:50% 22%">
+  <div class="in rv">
+    <figure style="margin:0">
+      <blockquote>You were spot on with everything we discussed during my last session! From sitting still and allowing myself the time and grace to heal deeply to the exact week that you predicted I would get an offer on my house to the perfect home for me out here in Los Angeles… I am truly home again and connecting beautifully with my tribe!</blockquote>
+      <figcaption class="cap">Tara</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="split">
+  <div class="ph"><img src="img/niche2.jpg" alt="Zoey Wind in a red rock niche, hands at her heart" style="object-position:50% 70%"></div>
+  <div class="tx rv" style="background:var(--paper)">
+    <p class="cap lab">The great turning</p>
+    <h2>A new age of technology is redefining what it means to be human.</h2>
+    <p class="body" style="margin-top:30px">This moment asks us to become more human, not less: more natural, more free, more ourselves, in how we lead and in how we love.</p>
+    <p class="body" style="margin-top:18px">Every turning of the ages has needed guides. For nearly twenty years I have read the sky and listened to the soul, walking with people through the doorway into who they are becoming.</p>
+  </div>
+</section>
+
+<section style="background:var(--greige)">
+  <div class="wrap rv">
+    <p class="cap lab">Three thresholds</p>
+    <h2>Which threshold <em>are you standing at?</em></h2>
+    <div class="rows">
+      <div class="row"><span class="n">I</span><h3>The Life Purpose Threshold</h3><p class="body">You're career is changing directions. You feel it, but it's still scary. You're done overanalyzing and ready to trust the path your gut already sees.</p></div>
+      <div class="row"><span class="n">II</span><h3>The Future Human Threshold</h3><p class="body">You're tired of putting yourself in a box, playing small or bending yourself to be acceptable. You don't fit any templates, and you're not sure how to trust it. The world needs your too much more than ever before.</p></div>
+      <div class="row"><span class="n">III</span><h3>The Love &amp; Intimacy Threshold</h3><p class="body">You long for the presence of love in your life and the inspiration it brings to your mission. You're ready to understand what is in the way, and trust your destiny to achieve lasting union in life.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap rv">
+    <p class="cap lab">The work</p>
+    <h2 style="max-width:900px">I help you see what you couldn't name before, so you can <em>command it and transform it.</em></h2>
+    <div class="cols3">
+      <div><p class="cap" style="color:#b4a794">I</p><h3>Name it.</h3><p class="body">We go beneath the story, into the patterns, fears and old vows that keep you circling, and clear them at the root.</p></div>
+      <div><p class="cap" style="color:#b4a794">II</p><h3>Command it.</h3><p class="body">You weren't made to fit the template. We find the brilliance you've been toning down, and you learn to stand in it.</p></div>
+      <div><p class="cap" style="color:#b4a794">III</p><h3>Transform it.</h3><p class="body">Vision is only half of it. We bring your dream down to earth: your body, your home, your money, your love, your days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="tx rv" style="background:var(--paper)">
+    <p class="cap lab">The other side</p>
+    <p class="body" style="font-family:'Instrument Serif',Georgia,serif;font-size:24px;line-height:1.55;color:var(--ink)">We find the stories that held you back, reach the root of the pain and set it free, so you can finally receive what you want in love, in purpose and in yourself. You leave:</p>
+    <div class="words" style="margin-top:36px"><span>Clear</span><span>Seen</span><span>Free</span><span>Confident</span><span>Ready</span></div>
+  </div>
+  <div class="ph"><img src="img/close2.jpg" alt="Zoey Wind sitting in meditation above the canyon" style="object-position:55% 50%"></div>
+</section>
+
+<section class="split" id="about">
+  <div class="ph meetph"><img src="img/meet2.jpg" alt="Zoey Wind in a white hat, seated outdoors"></div>
+  <div class="tx rv" style="background:var(--greige)">
+    <p class="cap lab">Meet your guide</p>
+    <p class="body" style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;line-height:1.55;color:var(--body)">Ever wonder what it would be like to have a guide who had walked through fire, rebirthed herself countless times and accessed the keys to support you in shedding your old life and embracing the brave new self that is emerging now?</p>
+    <h2 style="margin-top:30px">Meet <em>Zoey Wind</em></h2>
+    <p class="cap" style="margin:18px 0 30px;color:var(--gold);line-height:2">Master Astrologer · Visionary Oracle · Quantum Healer · Intuitive Mentor · Initiate of Ancient Wisdom Traditions</p>
+    <p class="body" style="font-family:'Instrument Serif',Georgia,serif;font-size:20px;color:var(--ink)">I'm not a guru, and I'm not a fortune teller. I'm a guide and a companion for the threshold.</p>
+    <p class="body" style="margin-top:18px">I was never made for the world as it was. People wanted my leadership, then felt threatened by it. They wanted my compassion, but didn't have any to give. For years I dimmed my light to belong, I yearned to prove myself. Then, grieving my father in the desert, I surrendered, and a vision came through. I chose to lead even when I was scared of being rejected. That choice changed everything.</p>
+    <p class="body" style="margin-top:18px">After 15 years studying and training in everything from Indigenous Wisdom to Neuroscience trying to heal, I almost lost my life to chronic illness. It was then that I learned how to channel the thousands of hours of teachings I had accumulated into my body, my presence and my everyday life. The devotion that emerged gave me the loyal relationships, intimacy, soul purpose career and vibrant health I truly desired- the embodiment of what it means to be truly abundant.</p>
+    <p class="body" style="margin-top:18px">Now I guide others through the same doorway, with 17 years of astrology and ancient lineage trainings, two science degrees, and a lifetime of turning vision into real form - embodied.</p>
+    <p class="cap" style="margin-top:30px;line-height:2;color:var(--body)">Spoken at Aurea Leadership Conference · Iceland Eclipse Festival · Omega Institute</p>
+  </div>
+</section>
+
+<section class="wrap rv">
+  <p class="cap lab">The lineage</p>
+  <h2>The traditions <em>I carry</em></h2>
+  <div class="cols4">
+    <div><span class="cap">The modern bridge</span><p>2 Degrees in the synthesis of human culture and nature, and in the Chemistry of life<br>Hypnotherapy<br>Past life regression<br>Ancestral healing<br>Intuitive development</p></div>
+    <div><span class="cap">The Western mystery traditions</span><p>Astrology<br>Hermeticism<br>Natural Law</p></div>
+    <div><span class="cap">The Eastern traditions</span><p>Vedic cosmology<br>Yoga<br>Tantra<br>Taoist energy work and Qi Gong</p></div>
+    <div><span class="cap">The Earth traditions</span><p>Land Intuitive<br>Herbal medicine<br>Permaculture<br>Indigenous cosmologies learned on the land: Maya, Hopi, Pueblo and Andean</p></div>
+  </div>
+</section>
+
+<section class="panel" style="min-height:76vh">
+  <img src="img/stairs.jpg" alt="Zoey Wind climbing a mosaic stairway" style="object-position:50% 30%">
+  <div class="in rv">
+    <figure style="margin:0">
+      <blockquote>Zoey Wind provided me with the machete to understand what path to clear and the direction to follow. The value of her expertise gave me understanding on what was coming and when to go.</blockquote>
+      <figcaption class="cap">Tom</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="offers" id="work">
+  <div class="wrap" style="padding-bottom:120px">
+    <div class="rv" style="text-align:center">
+      <p class="cap lab">Ways to work with me</p>
+      <h2>Begin <em>where you are.</em></h2>
+      <p class="body" style="margin-top:18px">All sessions are held online, wherever you are in the world.</p>
+    </div>
+
+    <article class="offer rv" style="margin-top:70px">
+      <div class="bar"><h3>VIP 2027 <em style="font-size:18px;color:var(--gold)">· The Visionary Oracle Series</em></h3><span class="price">$1,111 <span class="cap" style="font-size:10.5px;color:var(--gold)">until Dec 31</span></span></div>
+      <div class="bd">
+        <div class="ph"><img src="img/rite2.jpg" alt="Zoey Wind in a black hat, hand at her chin" style="object-position:50% 45%"></div>
+        <div class="tx">
+          <p class="cap meta">Three private sessions · 4–6 weeks · $1,250 after December 31</p>
+          <p class="body">Align your life with your natural timing for 2027. One 90-minute and two 60-minute private sessions over 4–6 weeks for visionaries and leaders entering 2027. Includes recordings, key dates, next-step notes &amp; timing support.</p>
+          <p class="body"><em class="serif" style="font-size:19px;color:var(--ink)">Zoey on retainer · $2,222.</em> Have Zoey on call to review important dates and decisions via voice note, including launches, hires and rest time, plus 3 quarterly live sessions.</p>
+          <div style="display:flex;gap:26px;align-items:center;flex-wrap:wrap"><a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/100779550/calendar/8177801" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Book VIP 2027</a><a class="tl" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/58399575/calendar/8177801" target="_blank" rel="noopener">Retainer: learn more on a Discovery Call</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="offer rv">
+      <div class="bar"><h3>Rite of Passage</h3><span class="cap">By application</span></div>
+      <div class="bd">
+        <div class="ph"><img src="img/cave.jpg" alt="Looking out through a doorway in the red rock toward the light" style="object-position:50% 50%"></div>
+        <div class="tx">
+          <p class="cap meta">Signature · Three months, one on one</p>
+          <p class="body">Three months, one on one, across three lunar cycles. We see what is ending, release what has been clouding your clarity, and ground you into who you are becoming, with your 2027 year map and voice-note support between sessions.</p>
+          <div class="phases">
+            <div><p class="cap meta">First moon</p><h4>Seeing</h4><p>We take a deep look at the patterns that you re ready to break, at the brilliance you here to shine and the gap in between,</p></div>
+            <div><p class="cap meta">Second moon</p><h4>The threshold</h4><p>Clearing and integration, every other week. We go deeper into ancestral and soul patterns- revealing the gold and integrating what was left behind.</p></div>
+            <div><p class="cap meta">Third moon</p><h4>The return</h4><p>Activating your highest timeline for career, love and life. Integrating parts works and constellating the clarity into grounded action.</p></div>
+          </div>
+          <p class="body"><em class="serif" style="font-size:19px;color:var(--ink)">Every Rite of Passage begins with a call.</em> We meet to feel whether this is your threshold and whether we are the right fit to cross it together. Three places open for those who begin by December 31.</p>
+          <div><a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/58399575/calendar/8177801" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Book your Free Discovery Call</a></div>
+        </div>
+      </div>
+    </article>
+
+    <div style="height:34px"></div>
+
+    <article class="offer rv">
+      <div class="bar"><h3>World Builder Reading <em style="font-size:18px;color:var(--gold)">· Signature reading</em></h3><span class="price"><s>$549</s>$396</span></div>
+      <div class="bd">
+        <div class="ph"><img src="img/wb2.jpg" alt="A spiral drawn in red sand beside a standing stone" style="object-position:50% 50%"></div>
+        <div class="tx">
+          <p class="cap meta">1.5 hours · Your next 3-month strategy + PDF of key 2027 dates</p>
+          <p class="body">Everything you need to be prepared for 2027 to be your biggest year yet. Whether you are at a threshold of starting a new career and wanting clarity and direction on that, growing your business or reinventing your life this is for you. You get 1.5 hour detailed reading on your or your company's chart, your next 3-month strategy and full pdf of key dates for you in 2027.</p>
+          <div><a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/43787254/calendar/8177801" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Book a World Builder Reading</a></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid2">
+      <article class="offer rv">
+        <div class="bar"><h3>Threshold Reading</h3><span class="price"><s>$333</s>$249</span></div>
+        <div class="ph"><img src="img/thr2.jpg" alt="Zoey Wind dancing with arms outstretched before a red mountain" style="object-position:50% 50%"></div>
+        <div class="tx">
+          <p class="cap meta">Start here · 1 hour · Live, recorded + PDF summary</p>
+          <p class="body">Ask me anything. Bring the big question you are holding: love, work, purpose, timing, what comes next. One deep session reading your chart and your 2027, through whatever is alive for you.</p>
+          <a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/101646826/calendar/8177801" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Book a Threshold Reading</a>
+        </div>
+      </article>
+      <article class="offer rv">
+        <div class="bar"><h3>Quantum Healing</h3><span class="price"><s>$333</s>$197</span></div>
+        <div class="ph"><img src="img/qeh2.jpg" alt="Sun breaking through clouds over a wide desert valley" style="object-position:50% 40%"></div>
+        <div class="tx">
+          <p class="cap meta">1 hour · Recorded</p>
+          <p class="body">Zoey’s signature subconscious reprogramming sessions. Think Hypnotherapy meets Akashic Records. Identify the root of what’s holding you back from what you truly desire. Clear it at the root. Unblock your money, love or visibility.</p>
+          <a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/43788666/calendar/8177801" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Book a healing session</a>
+        </div>
+      </article>
+      <article class="offer rv">
+        <div class="bar"><h3>Union Reading</h3><span class="price"><s>$444</s>$297</span></div>
+        <div class="ph"><img src="img/union2.jpg" alt="Zoey Wind with eyes closed and hands at her heart" style="object-position:50% 70%"></div>
+        <div class="tx">
+          <p class="cap meta">1 hour · PDF summary</p>
+          <p class="body">For singles and couples. See the stories that keep you from connection, and what your partnership is here to become.</p>
+          <a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/100779445/calendar/8177801" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Book a Union Reading</a>
+        </div>
+      </article>
+      <article class="offer rv">
+        <div class="bar"><h3>Astro-Location Reading</h3><span class="price"><s>$444</s>$297</span></div>
+        <div class="ph"><img src="img/stone.jpg" alt="Zoey Wind setting a standing stone into the ground" style="object-position:50% 80%"></div>
+        <div class="tx">
+          <p class="cap meta">1 hour · Live recorded + PDF summary</p>
+          <p class="body">Where on Earth do you come alive? Astrocartography for your next move, journey or home: the places that open love, career and creativity, and the ones to avoid.</p>
+          <a class="btn" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/83364075/calendar/8177801" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Book Astro-Location</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="tst" aria-label="What clients say">
+  <div class="in">
+    <p class="cap" style="color:#b4a794">In their words</p>
+    <div class="slides" aria-live="polite">
+      <figure class="sl on"><blockquote>Not only is she a master at helping us understand what makes us each unique, but she is also truly gifted at guiding us through the evolution of our own karma.</blockquote><figcaption class="cap">Allen · Union Reading</figcaption></figure>
+      <figure class="sl"><blockquote>Zoey goes beyond astrology… I love the recording that accompanies the session as I am able to listen to our session and tune in to key dates for my journey.</blockquote><figcaption class="cap">Tara · Astrology</figcaption></figure>
+      <figure class="sl"><blockquote>I am so much more confident in my strengths, my goals and the work I’m here to do. The clarity is really powerful and feels so affirming.</blockquote><figcaption class="cap">Nicole</figcaption></figure>
+      <figure class="sl"><blockquote>Zoey’s Quantum Healing sessions give me the deep cleansing, healing, clarity, and motivation to cultivate the life I desire to fulfill my soul’s mission!… I play the recordings over and over again and my soul is renewed!</blockquote><figcaption class="cap">Tara · Quantum Healing</figcaption></figure>
+      <figure class="sl"><blockquote>Zoey's guidance helped me clearly see how my gift of giving can actually create resentment and suffering in my life when I get out of touch with my own choice.</blockquote><figcaption class="cap">Allen · Union Reading</figcaption></figure>
+      <figure class="sl"><blockquote>After our session working on my fear of being seen, I woke up the next day to hundreds of new followers to my publication- I know it was this healing work that opened my field to this!</blockquote><figcaption class="cap">Nicole</figcaption></figure>
+    </div>
+    <div class="ctl"><button type="button" data-d="-1" aria-label="Previous quote">←</button><button type="button" data-d="1" aria-label="Next quote">→</button><span class="cap count" id="cnt">01 / 06</span></div>
+  </div>
+  <div class="ph"><img src="img/tst2.jpg" alt="Zoey Wind in a black hat, close up" style="object-position:40% 30%"></div>
+</section>
+
+<section style="background:var(--greige)">
+  <div class="wrap rv" style="text-align:center;max-width:900px">
+    <p class="cap lab">The year ahead</p>
+    <h2 style="font-size:clamp(30px,3vw,44px)">2027 opens with Mars Retrograde, Saturn and Neptune in Aries and a solar eclipse in Aquarius on February 6. <em>A new cycle is beginning.</em></h2>
+    <p class="body" style="margin-top:26px">Get my monthly astrology report, free, and listen to Resonant Futures.</p>
+    <div style="margin-top:34px;display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap">
+      <a class="btn" href="https://substack.com/@zoeywind" target="_blank" rel="noopener">Get the monthly report <span aria-hidden="true">→</span></a>
+      <a class="tl" href="https://www.youtube.com/@zoeywind" target="_blank" rel="noopener">Listen to Resonant Futures</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rv">
+  <div class="two">
+    <div><p class="cap lab">Questions</p><h2>Before <em>you begin.</em></h2></div>
+    <div>
+      <details><summary>What can I ask in a Threshold Reading?</summary><p class="body">Anything that is alive for you: love and relationships, work and purpose, timing, where to live, what is ending and what is beginning. Through February, this reading is open to every question you bring.</p></details>
+      <details><summary>What happens in a session?</summary><p class="body">We meet on video. I read your chart in the light of what you are living now, and where it serves, we clear what stands in the way.</p></details>
+      <details><summary>Do I need my birth time?</summary><p class="body">An exact birth time gives the most precise reading. If you don't know it, we can still work, and I'll tell you what we can and can't see.</p></details>
+      <details><summary>Is this therapy?</summary><p class="body">No. I'm not a therapist, and this isn't medical or psychological treatment. It is guidance for the thresholds of life, and it can sit well alongside therapy.</p></details>
+      <details><summary>Do you work with men?</summary><p class="body">Yes. Many men come to me to understand women more deeply and to bring that presence into their relationships and their mission.</p></details>
+      <details><summary>Where are you based?</summary><p class="body">I work online with people across the world.</p></details>
+      <details><summary>How do I pay?</summary><p class="body">Readings are paid when you book. Rite of Passage begins with a Discovery call, where we talk through the investment and payment options together.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="split close2">
+  <div class="ph"><img src="img/vip.jpg" alt="Zoey Wind smiling in a black hat and cream coat before the red rocks" style="object-position:64% 50%"></div>
+  <div class="tx dark rv" style="text-align:left">
+    <p class="serif" style="margin:0;font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.5">“Zoey is the perfect right hand. If you’re building out your business and your life, Zoey sits at the front of the table in your boardroom.”</p>
+    <p class="cap" style="margin:22px 0 0">Tom</p>
+    <h2 style="margin-top:56px;font-size:clamp(40px,4.2vw,64px)">The world is turning. So are you. <em>You don't have to cross alone.</em></h2>
+    <div style="margin-top:44px;display:flex;gap:24px;flex-wrap:wrap;align-items:center"><a class="btn light" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/100779550/calendar/8177801" target="_blank" rel="noopener">Book VIP 2027 <span aria-hidden="true">→</span></a><a class="tl" href="https://zoeywind.as.me/schedule/4c926ff3/appointment/58399575/calendar/8177801" target="_blank" rel="noopener">Book a Threshold Call</a></div>
+  </div>
+</section>
+
+<footer><span class="cap">Zoey Wind · Tending the human flame in a dawning age</span><span class="cap">Online · Worldwide</span></footer>
+
+<script>
+(function () {
+  var hd = document.getElementById('hd');
+  function onScroll() { hd.classList.toggle('solid', window.scrollY > window.innerHeight * 0.75); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else els.forEach(function (el) { el.classList.add('in'); });
+  var S = document.querySelectorAll('.sl'), cnt = document.getElementById('cnt'), i = 0, hold = false, t;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function show(n) {
+    var p = i; i = (n + S.length) % S.length; if (p === i) return;
+    S.forEach(function (el) { el.classList.remove('out'); });
+    var nx = S[i]; nx.style.transition = 'none'; nx.classList.remove('on'); void nx.offsetWidth; nx.style.transition = '';
+    S[p].classList.remove('on'); S[p].classList.add('out'); nx.classList.add('on');
+    cnt.textContent = pad(i + 1) + ' / ' + pad(S.length);
+  }
+  function go() { clearInterval(t); t = setInterval(function () { if (!hold) show(i + 1); }, 5000); }
+  document.querySelectorAll('.ctl button').forEach(function (b) { b.addEventListener('click', function () { show(i + Number(b.getAttribute('data-d'))); go(); }); });
+  var tst = document.querySelector('.tst'); tst.addEventListener('mouseenter', function () { hold = true; }); tst.addEventListener('mouseleave', function () { hold = false; });
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) go();
+})();
+</script>
+</body>
+</html>
